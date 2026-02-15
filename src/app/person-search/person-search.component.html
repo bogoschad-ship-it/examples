@@ -1,0 +1,143 @@
+<!-- Person Search Page -->
+<div class="imx-page-section">
+  <h2 class="imx-section-title">Search Persons</h2>
+
+  <!-- Search Form -->
+  <div class="imx-card">
+    <div class="imx-card-header">
+      <h3 class="imx-card-title">Search Criteria</h3>
+    </div>
+    <div class="imx-card-content">
+      <form [formGroup]="searchForm" (ngSubmit)="performSearch()" class="imx-form">
+        <div class="imx-form-row">
+          <div class="imx-form-field">
+            <label class="imx-label" for="firstName">First Name</label>
+            <input
+              id="firstName"
+              type="text"
+              class="imx-input"
+              formControlName="FirstName"
+              placeholder="Enter first name"
+            />
+          </div>
+
+          <div class="imx-form-field">
+            <label class="imx-label" for="lastName">Last Name</label>
+            <input
+              id="lastName"
+              type="text"
+              class="imx-input"
+              formControlName="LastName"
+              placeholder="Enter last name"
+            />
+          </div>
+
+          <div class="imx-form-field">
+            <label class="imx-label" for="centralAccount">Central Account</label>
+            <input
+              id="centralAccount"
+              type="text"
+              class="imx-input"
+              formControlName="CentralAccount"
+              placeholder="Enter central account"
+            />
+          </div>
+        </div>
+
+        <div class="imx-form-actions">
+          <button type="submit" class="imx-button imx-button-primary" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Search</span>
+            <span *ngIf="isLoading">Searching...</span>
+          </button>
+          <button type="button" class="imx-button imx-button-secondary" (click)="resetSearch()">
+            Reset
+          </button>
+          <button type="button" class="imx-button imx-button-accent" (click)="createNewPerson()">
+            Create New Person
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="imx-message imx-message-error">
+    <span class="imx-message-icon">⚠</span>
+    <span class="imx-message-text">{{ errorMessage }}</span>
+  </div>
+
+  <!-- Search Results -->
+  <div class="imx-card" *ngIf="searchResults.length > 0">
+    <div class="imx-card-header">
+      <h3 class="imx-card-title">Search Results</h3>
+      <span class="imx-card-subtitle">{{ totalCount }} person(s) found</span>
+    </div>
+    <div class="imx-card-content">
+      <!-- Results Table -->
+      <div class="imx-table-container">
+        <table class="imx-table">
+          <thead>
+            <tr>
+              <th>Central Account</th>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let person of searchResults" class="imx-table-row">
+              <td>{{ person.CentralAccount || '-' }}</td>
+              <td>{{ person.FirstName }}</td>
+              <td>{{ person.LastName }}</td>
+              <td>{{ person.DefaultEMailAddress || '-' }}</td>
+              <td>
+                <button
+                  class="imx-button imx-button-small imx-button-text"
+                  (click)="editPerson(person)"
+                  title="Edit person"
+                >
+                  Edit
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="imx-pagination" *ngIf="totalCount > pageSize">
+        <button
+          class="imx-button imx-button-small"
+          (click)="previousPage()"
+          [disabled]="currentPage === 0 || isLoading"
+        >
+          Previous
+        </button>
+        <span class="imx-pagination-info">{{ getPaginationInfo() }}</span>
+        <button
+          class="imx-button imx-button-small"
+          (click)="nextPage()"
+          [disabled]="(currentPage + 1) * pageSize >= totalCount || isLoading"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Results -->
+  <div class="imx-card" *ngIf="!isLoading && searchResults.length === 0 && !errorMessage">
+    <div class="imx-card-content">
+      <div class="imx-empty-state">
+        <p class="imx-empty-state-message">No persons found. Try adjusting your search criteria.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div class="imx-loading" *ngIf="isLoading">
+    <div class="imx-spinner"></div>
+    <p>Loading...</p>
+  </div>
+</div>

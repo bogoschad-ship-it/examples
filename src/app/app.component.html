@@ -1,0 +1,20 @@
+<!-- Main Navigation -->
+<div class="imx-page-wrapper">
+  <header class="imx-page-header">
+    <div class="imx-page-header-content">
+      <h1 class="imx-page-title">{{ title }}</h1>
+      <nav class="imx-page-navigation">
+        <a routerLink="/person-search" routerLinkActive="active" class="imx-button imx-button-text">
+          Search Persons
+        </a>
+        <a routerLink="/person-create" routerLinkActive="active" class="imx-button imx-button-text">
+          Create Person
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="imx-page-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

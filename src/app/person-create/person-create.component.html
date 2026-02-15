@@ -1,0 +1,191 @@
+<!-- Person Create Page -->
+<div class="imx-page-section">
+  <h2 class="imx-section-title">Create New Person</h2>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="imx-message imx-message-success">
+    <span class="imx-message-icon">✓</span>
+    <span class="imx-message-text">{{ successMessage }}</span>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="imx-message imx-message-error">
+    <span class="imx-message-icon">⚠</span>
+    <span class="imx-message-text">{{ errorMessage }}</span>
+  </div>
+
+  <!-- Create Form -->
+  <div class="imx-card">
+    <div class="imx-card-header">
+      <h3 class="imx-card-title">Person Details</h3>
+    </div>
+    <div class="imx-card-content">
+      <form [formGroup]="personForm" (ngSubmit)="onSubmit()" class="imx-form">
+
+        <!-- Basic Information Section -->
+        <div class="imx-form-section">
+          <h4 class="imx-form-section-title">Basic Information</h4>
+
+          <div class="imx-form-row">
+            <div class="imx-form-field">
+              <label class="imx-label" for="firstName">
+                First Name <span class="imx-required">*</span>
+              </label>
+              <input
+                id="firstName"
+                type="text"
+                class="imx-input"
+                formControlName="FirstName"
+                placeholder="Enter first name"
+                [class.imx-input-error]="hasError('FirstName', 'required')"
+              />
+              <span class="imx-error-message" *ngIf="hasError('FirstName', 'required')">
+                {{ getErrorMessage('FirstName') }}
+              </span>
+            </div>
+
+            <div class="imx-form-field">
+              <label class="imx-label" for="lastName">
+                Last Name <span class="imx-required">*</span>
+              </label>
+              <input
+                id="lastName"
+                type="text"
+                class="imx-input"
+                formControlName="LastName"
+                placeholder="Enter last name"
+                [class.imx-input-error]="hasError('LastName', 'required')"
+              />
+              <span class="imx-error-message" *ngIf="hasError('LastName', 'required')">
+                {{ getErrorMessage('LastName') }}
+              </span>
+            </div>
+          </div>
+
+          <div class="imx-form-row">
+            <div class="imx-form-field">
+              <label class="imx-label" for="centralAccount">
+                Central Account <span class="imx-required">*</span>
+              </label>
+              <input
+                id="centralAccount"
+                type="text"
+                class="imx-input"
+                formControlName="CentralAccount"
+                placeholder="username or auto-generated"
+                [class.imx-input-error]="hasError('CentralAccount', 'required')"
+              />
+              <span class="imx-help-text">
+                This will be auto-generated from first and last name if left empty
+              </span>
+              <span class="imx-error-message" *ngIf="hasError('CentralAccount', 'required')">
+                {{ getErrorMessage('CentralAccount') }}
+              </span>
+            </div>
+
+            <div class="imx-form-field">
+              <label class="imx-label" for="internalName">
+                Internal Name
+              </label>
+              <input
+                id="internalName"
+                type="text"
+                class="imx-input"
+                formControlName="InternalName"
+                placeholder="Enter internal name (optional)"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Information Section -->
+        <div class="imx-form-section">
+          <h4 class="imx-form-section-title">Contact Information</h4>
+
+          <div class="imx-form-row">
+            <div class="imx-form-field">
+              <label class="imx-label" for="email">
+                Email Address
+              </label>
+              <input
+                id="email"
+                type="email"
+                class="imx-input"
+                formControlName="DefaultEMailAddress"
+                placeholder="user@example.com"
+                [class.imx-input-error]="hasError('DefaultEMailAddress', 'email')"
+              />
+              <span class="imx-error-message" *ngIf="hasError('DefaultEMailAddress', 'email')">
+                {{ getErrorMessage('DefaultEMailAddress') }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Information Section -->
+        <div class="imx-form-section">
+          <h4 class="imx-form-section-title">Additional Information</h4>
+
+          <div class="imx-form-row">
+            <div class="imx-form-field imx-form-field-full">
+              <label class="imx-label" for="description">
+                Description
+              </label>
+              <textarea
+                id="description"
+                class="imx-textarea"
+                formControlName="Description"
+                placeholder="Enter description (optional)"
+                rows="3"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="imx-form-row">
+            <div class="imx-form-field">
+              <label class="imx-checkbox-label">
+                <input
+                  type="checkbox"
+                  class="imx-checkbox"
+                  formControlName="IsInActive"
+                />
+                <span>Inactive</span>
+              </label>
+              <span class="imx-help-text">
+                Mark this person as inactive
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="imx-form-actions">
+          <button
+            type="submit"
+            class="imx-button imx-button-primary"
+            [disabled]="isSubmitting"
+          >
+            <span *ngIf="!isSubmitting">Create Person</span>
+            <span *ngIf="isSubmitting">Creating...</span>
+          </button>
+          <button
+            type="button"
+            class="imx-button imx-button-secondary"
+            (click)="resetForm()"
+            [disabled]="isSubmitting"
+          >
+            Reset
+          </button>
+          <button
+            type="button"
+            class="imx-button imx-button-text"
+            (click)="cancel()"
+            [disabled]="isSubmitting"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
